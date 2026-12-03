@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy · Ferolo</title><style>
+:root {
+  --bg: #fbfaf8;
+  --surface: #ffffff;
+  --text: #1d1c1a;
+  --muted: #5d5a55;
+  --line: #e4e1db;
+  --accent: #b4531f;
+  --accent-text: #ffffff;
+  --accent-soft: #f7e9df;
+  --warn-bg: #fff6d9;
+  --warn-line: #e3c766;
+  --radius: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141311;
+    --surface: #1e1c19;
+    --text: #f1efeb;
+    --muted: #aaa59c;
+    --line: #34312c;
+    --accent: #e8834a;
+    --accent-text: #1a1009;
+    --accent-soft: #2c2018;
+    --warn-bg: #2d2713;
+    --warn-line: #6b5a1c;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+}
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 16px; }
+header.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 0; flex-wrap: wrap; }
+.brand-name { font-weight: 700; letter-spacing: -0.01em; }
+nav a { margin-left: 16px; font-size: 15px; color: var(--muted); text-decoration: none; }
+nav a:first-child { margin-left: 0; }
+nav a:hover { color: var(--text); text-decoration: underline; }
+.hero { padding: 36px 0 24px; }
+h1 { font-size: clamp(30px, 7vw, 48px); line-height: 1.1; letter-spacing: -0.025em; margin: 0 0 16px; }
+.lede { font-size: clamp(18px, 3.4vw, 21px); color: var(--muted); margin: 0 0 24px; max-width: 40em; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.btn { display: inline-block; padding: 12px 22px; border-radius: 10px; background: var(--accent); color: var(--accent-text); font-weight: 600; text-decoration: none; border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+.btn:hover { filter: brightness(1.08); }
+.btn[disabled] { opacity: .5; cursor: not-allowed; filter: none; }
+.sub { color: var(--muted); font-size: 15px; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 20px 0 0; }
+.facts li { background: var(--accent-soft); border-radius: 999px; padding: 4px 12px; font-size: 14px; }
+.todo { background: var(--warn-bg); border: 1px dashed var(--warn-line); border-radius: 8px; padding: 6px 10px; font-size: 13px; margin: 10px 0 0; }
+.demo { margin: 28px 0; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); overflow: hidden; }
+.demo img { display: block; width: 100%; height: auto; }
+.demo img:not([src]), .demo img[alt=""] { display: none; }
+.demo-ph { aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; color: var(--muted); font-size: 15px; background: repeating-linear-gradient(45deg, transparent 0 14px, var(--accent-soft) 14px 28px); }
+.demo.loaded .demo-ph { display: none; }
+section { padding: 28px 0; }
+h2 { font-size: clamp(24px, 5vw, 30px); letter-spacing: -0.02em; margin: 0 0 8px; line-height: 1.2; }
+section > p.intro { color: var(--muted); margin: 0 0 20px; max-width: 40em; }
+.grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+@media (min-width: 640px) { .grid { grid-template-columns: 1fr 1fr; } }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+.card h3 { margin: 0 0 6px; font-size: 17px; }
+.card p { margin: 0; color: var(--muted); font-size: 15.5px; }
+kbd { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--accent-soft); border-radius: 5px; padding: 1px 6px; white-space: nowrap; }
+.note { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; padding: 14px 18px; }
+.note p { margin: 0; }
+ol.steps { padding-left: 22px; margin: 0 0 12px; }
+ol.steps li { margin: 6px 0; }
+form.wait { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+form.wait input[type=email] { flex: 1 1 220px; min-width: 0; padding: 12px 14px; font: inherit; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--text); }
+form.wait input:disabled { opacity: .6; }
+footer { border-top: 1px solid var(--line); margin-top: 24px; padding: 24px 0 40px; color: var(--muted); font-size: 14px; }
+footer p { margin: 0 0 8px; }
+
+main { max-width: 760px; } main li { margin: 6px 0; } code { font-size: 0.92em; }</style></head>
+<body><div class="wrap"><main>
+<p><a href="./">← Ferolo</a></p>
+<h1>Privacy policy</h1>
+<p>Last updated: 2026-11-21</p>
+<p>This policy is for Ferolo (formerly "Claude Accounts"), a Mac app that keeps several AI accounts signed in side by side in one window. Below, "the app" means that software. The short version: the app has no accounts of its own, no ads and no tracking, and keeps your data on your Mac.</p>
+<h2>Who we are</h2>
+<p>The app is made by Matin (the owner). Contact: open an issue at https://github.com/BigOrangeApple/ferolo-releases/issues.</p>
+<h2>Not affiliated with the AI companies</h2>
+<p>The app is not made, endorsed or sponsored by Anthropic, OpenAI, Google, xAI, Microsoft, Perplexity, Moonshot, DeepSeek or any other AI company. All names belong to their owners. When you use Claude, ChatGPT, Gemini, Grok or another AI in the app, you are using that company's website. Its terms and privacy policy apply to everything you do there, and they are separate from this one. We do not see or control what those sites do with your data.</p>
+<h2>What stays on your Mac</h2>
+<ul>
+<li><strong>Sign-ins and cookies.</strong> Each account has its own browser storage (an Electron session) inside the app's data folder. Signing in to one account does not sign you out of another. The app never sees your passwords and has no copy of them.</li>
+<li><strong>Your setup.</strong> Account names, "used for" notes, colours, saved prompts, pinned chats and settings are stored in the data folder.</li>
+<li><strong>Chat files you ask for.</strong> "Move a chat" saves a Markdown file in a <code>Transfers</code> folder in the data folder, then attaches it to a new chat in the account you chose (so that AI site receives it). "Back up all chats" saves Markdown files in a folder you choose and never uploads them. Both read your chats from the AI site through your own signed-in session. Transfer files and backups stay on your Mac, even after you remove an account.</li>
+<li><strong>Usage bars and history.</strong> Numbers shown under each account come from the AI site and are kept locally.</li>
+<li><strong>Error log.</strong> The app keeps a short list of its own errors (<code>errors.log</code>, newest 200 entries). Emails, tokens, your user name in file paths and quoted text are removed, web addresses keep only the site name, and errors from inside AI site pages are not recorded. It is never sent automatically. "Report a Problem" shows you the text first, and you decide whether to copy, save or send it.</li>
+<li><strong>Diagnostics results.</strong> The Diagnostics check shows its results only on screen; nothing is sent to us. You can copy them if you want to share them. (The check itself makes requests, see below.)</li>
+<li><strong>Optional update token.</strong> If you enter a GitHub token for updates, it is stored encrypted with the macOS Keychain (Electron safeStorage).</li>
+<li><strong>Touch ID lock.</strong> If you turn it on, the app asks macOS to check your fingerprint. The app never receives your fingerprint.</li>
+<li><strong>Code tabs.</strong> Each account's command-line tool (Claude Code, Codex and so on) keeps its login and settings in <code>~/.claude-accounts/</code> in your home folder. Those tools talk to their own companies under those companies' terms.</li>
+<li><strong>Setup export.</strong> "Export Setup" writes each account's name, service, notes and colour, plus prompts, pins and settings, to a file you choose. It does not include logins or the usage-counts setting.</li>
+</ul>
+<h2>What is ever sent, and to whom</h2>
+<ol>
+<li><strong>GitHub, for app updates and site fixes.</strong> While automatic updates are on (the default), the app checks for site fixes about 10 seconds after launch and for updates about 30 seconds after launch, then both every 6 hours. It also checks when you choose Check for Updates, when you save an update token, and when you run Diagnostics (which installs an update it finds only while automatic updates are on; with them off it just says one is available). The app asks the app's update repository on GitHub for a newer version and for a signed file of site fixes (selectors and paths that keep features working when an AI site changes). Like any web request, GitHub can see your IP address and that the app is checking. If you saved an update token, it is sent to GitHub with the request. Updates must carry the owner's signature or the app refuses them. GitHub's own privacy statement applies. You can turn automatic updates off in Settings.</li>
+<li><strong>The AI sites themselves.</strong> The pages you open are the AI companies' websites, and they receive what you type and do there, as they would in a browser. For features such as usage bars, chat search, moving chats and backups, the app makes the same kind of requests those sites make, using your signed-in session, only to that site. Moving a chat to another account sends that chat's text to the destination AI site, because you asked for it. Running Diagnostics also contacts each signed-in account's AI site to test features (usage, chat list, reading a chat) through your session. Links you click in chats open in your default browser.</li>
+<li><strong>Code tab installers and terminals.</strong> Only when you click Install in a Code tab, the app runs the vendor's installer: it downloads and runs a script from claude.ai, antigravity.google or code.kimi.com, or uses Homebrew or npm for Codex. That happens under those companies' terms. The Code tab terminal also runs whatever commands you type.</li>
+<li><strong>Optional anonymous usage counts.</strong> Off by default. If you turn it on (Settings, or the welcome screen), the app can send at most one small message a day (days missed while offline, up to 7, go together): a random install id, app version, the date, "mac", and how many times each feature was used (names from a fixed list, such as "search" or "backup"). It never sends chats, prompts, titles, account names, which AIs you use, web addresses, emails, file names or settings. "See what's sent" shows the exact text. You can reset the id or turn it off at any time, which deletes anything waiting to be sent. <strong>In this version no address is set, so nothing is sent at all, even if the setting is on.</strong> If the owner later sets one, this policy will be updated first.</li>
+</ol>
+<p>The app does not use advertising, analytics services or crash-report services. It does not sell or share your data and has no accounts of its own.</p>
+<h2>Website</h2>
+<p>This website is hosted on GitHub Pages. It sets no cookies and has no tracking scripts; like any web host, GitHub can see your IP address when you visit. There is no sign-up or email list.</p>
+<h2>Where your data is</h2>
+<ul>
+<li>App data: <code>~/Library/Application Support/Claude Accounts/</code> (this holds sign-in storage, <code>accounts.json</code>, <code>Transfers</code>, <code>Library</code> (your chat library: chats you saved or imported, and their tags in <code>.library.json</code>; it never leaves this Mac), <code>errors.log</code>, <code>usage-history.json</code>, and <code>usage.json</code> once counting has been turned on).</li>
+<li>Code tab settings: <code>~/.claude-accounts/</code>.</li>
+<li>Backups and setup exports: wherever you chose to save them.</li>
+</ul>
+<h2>Deleting your data</h2>
+<ul>
+<li><strong>One account:</strong> right-click its tile and choose sign out or remove. Remove clears that account's stored sign-in and browser data from the app. It does not delete the Code tab folder for that account in <code>~/.claude-accounts/</code>: the remove question names that folder and can show it in Finder, so you can delete it by hand if you want.</li>
+<li><strong>Everything:</strong> quit the app, move the <code>Claude Accounts</code> folder in <code>~/Library/Application Support/</code> to the Trash (the data folder keeps the app's old name), and delete <code>~/.claude-accounts/</code>. Also delete any backup or export files you saved. If you saved an update token, you can revoke it on GitHub.</li>
+<li><strong>Your data on the AI sites</strong> is held by those companies. Use their tools to delete it.</li>
+<li><strong>Usage counts:</strong> because the counts are anonymous and tied only to a random id, we cannot look up or delete them for you by name. If counting is ever switched on, resetting the id in Settings breaks the link to old counts.</li>
+</ul>
+<h2>Children</h2>
+<p>The AI services have their own age rules, which apply to you.</p>
+<h2>Changes</h2>
+<p>If this policy changes, the date above changes and the new text is published with the app. Material changes (for example, turning on a usage-count address) will be announced in the app's release notes.</p>
+<h2>Contact</h2>
+<p>Open an issue at <a href="https://github.com/BigOrangeApple/ferolo-releases/issues">https://github.com/BigOrangeApple/ferolo-releases/issues</a>.</p>
+</main></div></body></html>
