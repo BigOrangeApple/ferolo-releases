@@ -23,9 +23,9 @@
   <main>
     <section class="hero" aria-labelledby="h1">
       <div>
-        <h1 id="h1">Carry your AI work across tools and accounts.</h1>
-        <p class="lede">A Mac app that keeps all your AI accounts signed in side by side, and moves a chat to another account or another AI without retyping it.</p>
-        <div class="get">
+        <h1 id="h1" class="rise"><span class="w" style="--i:0">Carry</span> <span class="w" style="--i:1">your</span> <span class="w" style="--i:2">AI</span> <span class="w" style="--i:3">work</span> <span class="w" style="--i:4">across</span> <span class="w" style="--i:5">tools</span> <span class="w" style="--i:6">and</span> <span class="w" style="--i:7">accounts.</span></h1>
+        <p class="lede rise-after">A Mac app that keeps all your AI accounts signed in side by side, and moves a chat to another account or another AI without retyping it.</p>
+        <div class="get rise-after">
           <a class="btn" href="https://github.com/BigOrangeApple/ferolo-releases/releases/latest/download/Ferolo-mac-arm64.zip">
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5 10 13l4.5-4.5M4 17h12"/></svg>
             Download for Mac
@@ -35,17 +35,17 @@
       </div>
 
       <figure style="margin:0">
-        <div class="app play" id="demo" role="img" aria-label="Ferolo's window: a chat from the Work account is moved, as one file, into a new chat in the Personal account, where it waits for Enter.">
+        <div class="app" id="demo" role="img" aria-label="Ferolo's window. Move chat is clicked in the Work account, Personal is picked, the chat is read and moved as one file into a new chat in Personal, where it waits for Enter, with Undo offered.">
           <div class="chrome" aria-hidden="true"><i></i><i></i><i></i></div>
           <div class="body" aria-hidden="true">
             <div class="rail">
               <span class="tile on" style="background:var(--t1)">W</span>
-              <span class="tile target" style="background:var(--t2)">P</span>
+              <span class="tile target amber" style="background:var(--t2)">P</span>
               <span class="tile" style="background:var(--t3)">R</span>
               <span class="tile" style="background:var(--t5)">S</span>
             </div>
             <div class="pane">
-              <div class="who"><b style="background:var(--t1)"></b>Work</div>
+              <div class="who"><b style="background:var(--t1)"></b>Work<span class="movebtn" id="movebtn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h10M8.5 4.5 12 8l-3.5 3.5"/></svg>Move<span class="long">&nbsp;chat</span></span></div>
               <div class="msg me"><span class="ln" style="width:90%"></span><span class="ln" style="width:60%"></span></div>
               <div class="msg" id="src"><span class="ln" style="width:95%"></span><span class="ln" style="width:88%"></span><span class="ln" style="width:70%"></span></div>
               <div class="msg me"><span class="ln" style="width:75%"></span></div>
@@ -63,33 +63,94 @@
               </div>
             </div>
           </div>
+          <div class="picker" id="picker" aria-hidden="true">
+            <div class="ph">Move this chat to</div>
+            <div class="pr first" id="pick"><i style="background:var(--t2);color:#13233A">P</i>Personal<small>ChatGPT</small></div>
+            <div class="pr"><i style="background:var(--t3)">R</i>Research<small>Gemini</small></div>
+            <div class="pr"><i style="background:var(--t5)">S</i>Side project<small>Grok</small></div>
+          </div>
+          <div class="notice" aria-hidden="true"><div class="nt"><span id="ntext">Reading the chat…</span><a class="undo" tabindex="-1">Undo</a></div><div class="track"><span class="fill" id="nfill"></span></div></div>
+          <svg class="cursor" id="cursor" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 2.5v15l4.2-3.8 2.7 6 2.6-1.2-2.7-5.8h5.7z" fill="#fff" stroke="#13233A" stroke-width="1.4" stroke-linejoin="round"/></svg>
           <div class="sheet" id="sheet" aria-hidden="true">
             <span class="file"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 1.5h5l3 3v10H4z M9 1.5v3h3"/></svg>trip-plan.md</span>
             <span class="ln" style="width:95%"></span><span class="ln" style="width:80%"></span>
           </div>
         </div>
-        <figcaption class="caption"><span>Move a chat with <kbd>⇧⌘T</kbd>. It goes over with its whole history.</span><button class="replay" id="replay" type="button">Play again</button></figcaption>
+        <figcaption class="caption"><span>Move chat, <kbd>⇧⌘T</kbd>. The whole history goes with it.</span><button class="replay" id="replay" type="button">Play again</button></figcaption>
       </figure>
     </section>
 
-    <section class="block" id="features" aria-labelledby="h-feat">
+    <section class="block wide" id="features" aria-labelledby="h-feat">
       <h2 id="h-feat">What it does</h2>
       <div>
+        <div class="stages">
+          <figure class="stage w7" id="st-acc">
+            <div class="scene acc">
+              <div class="tiles" role="tablist" aria-label="Example accounts">
+                <button class="tile on" role="tab" aria-selected="true" style="background:var(--t1)" data-n="Work" data-s="Claude" aria-label="Work, Claude">W</button>
+                <button class="tile amber" role="tab" aria-selected="false" style="background:var(--t2)" data-n="Personal" data-s="ChatGPT" aria-label="Personal, ChatGPT">P</button>
+                <button class="tile" role="tab" aria-selected="false" style="background:var(--t3)" data-n="Research" data-s="Gemini" aria-label="Research, Gemini">R</button>
+                <button class="tile" role="tab" aria-selected="false" style="background:var(--t5)" data-n="Side project" data-s="Grok" aria-label="Side project, Grok">S</button>
+                <button class="tile" role="tab" aria-selected="false" style="background:var(--t4)" data-n="Console" data-s="Claude Console" aria-label="Console, Claude Console">C</button>
+              </div>
+              <div class="view" role="tabpanel" aria-live="polite">
+                <div class="vh swap"><span id="acc-name">Work</span><small id="acc-svc">Claude</small><em>Signed in</em></div>
+                <div class="msg me swap"><span class="ln" style="width:70%"></span></div>
+                <div class="msg swap"><span class="ln" style="width:96%"></span><span class="ln" style="width:82%"></span><span class="ln" style="width:60%"></span></div>
+                <div class="msg me swap"><span class="ln" style="width:48%"></span></div>
+              </div>
+            </div>
+            <figcaption><h3>Every account, signed in</h3><p>Two Claudes, a work ChatGPT and a personal one, all at once. Each has its own cookies and storage, so signing in to one never signs out another. Click a tile to switch.</p></figcaption>
+          </figure>
+          <figure class="stage w5" id="st-search">
+            <div class="scene search">
+              <div class="box2">
+                <div class="q"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span id="q-text"></span><span class="caret"></span><kbd style="margin-left:auto">⌘K</kbd></div>
+                <ul id="q-list">
+                  <li data-k="trip budget"><i style="background:var(--t2)"></i>Trip budget<small>Personal chat</small></li>
+                  <li data-k="q3 budget review"><i style="background:var(--t1)"></i>Q3 budget review<small>Work chat</small></li>
+                  <li data-k="budget template"><i style="background:var(--muted)"></i>Budget template<small>Saved prompt</small></li>
+                  <li data-k="pinned: reading list"><i style="background:var(--t3)"></i>Reading list<small>Pinned chat</small></li>
+                  <li data-k="back up all chats"><i style="background:var(--muted)"></i>Back up all chats<small>Action</small></li>
+                </ul>
+              </div>
+            </div>
+            <figcaption><h3>Search everything <kbd>⌘K</kbd></h3><p>One box searches chats in your Claude and ChatGPT accounts, your pinned chats, saved prompts and actions.</p></figcaption>
+          </figure>
+          <figure class="stage w5" id="st-usage">
+            <div class="scene usage">
+              <div class="acct"><div><b class="dot" style="width:10px;height:10px;border-radius:3px;background:var(--t1)"></b>Work</div>
+                <div class="bar"><span>Session</span><span class="tr"><b data-v="42"></b></span><span>0%</span></div>
+                <div class="bar"><span>Week</span><span class="tr"><b data-v="68"></b></span><span>0%</span></div></div>
+              <div class="acct"><div><b class="dot" style="width:10px;height:10px;border-radius:3px;background:var(--t2)"></b>Personal</div>
+                <div class="bar"><span>Session</span><span class="tr"><b data-v="15"></b></span><span>0%</span></div>
+                <div class="bar"><span>Week</span><span class="tr"><b data-v="31"></b></span><span>0%</span></div></div>
+            </div>
+            <figcaption><h3>Usage bars</h3><p>See how much of this session and this week you have used on each Claude and ChatGPT account, so you can plan your day. They only show; nothing is switched for you.</p></figcaption>
+          </figure>
+          <figure class="stage w7" id="st-ask">
+            <div class="scene ask">
+              <div class="prompt"><span id="ask-text"></span><span class="caret"></span><kbd id="ask-key">⌘↵</kbd></div>
+              <div class="cols">
+                <div class="col"><div class="who"><b style="background:var(--t1)"></b>Work</div><span class="ln" data-w="96"></span><span class="ln" data-w="88"></span><span class="ln" data-w="92"></span><span class="ln" data-w="54"></span></div>
+                <div class="col"><div class="who"><b style="background:var(--t2)"></b>Personal</div><span class="ln" data-w="90"></span><span class="ln" data-w="72"></span><span class="ln" data-w="84"></span></div>
+                <div class="col"><div class="who"><b style="background:var(--t3)"></b>Research</div><span class="ln" data-w="94"></span><span class="ln" data-w="98"></span><span class="ln" data-w="66"></span><span class="ln" data-w="80"></span><span class="ln" data-w="40"></span></div>
+              </div>
+            </div>
+            <figcaption><h3>Ask several AIs at once <kbd>⇧⌘A</kbd></h3><p>Type a question once, pick two to four accounts, and see the answers side by side. It only places your prompt in each box. You press send.</p></figcaption>
+          </figure>
+        </div>
+        <div class="also"><h3>Also in the app</h3>
         <dl class="features">
-          <div class="row lead">
-            <dt>Move a chat to any account or AI</dt>
-            <dd>Take a chat from Claude, ChatGPT, Gemini, Grok, Perplexity, DeepSeek, Kimi or Copilot to another account or another AI. It carries the full transcript, and for Claude the artifacts and project context too, as one Markdown file you can check before you send. Undo works.</dd>
-          </div>
-          <div class="row"><dt>Every account, signed in</dt><dd>Two Claudes, a work ChatGPT and a personal one, all signed in at once. Each has its own cookies and storage, so signing in to one never signs out another. Claude, ChatGPT, Gemini, Grok, Perplexity, Kimi, DeepSeek, Copilot and the Claude Console.</dd></div>
-          <div class="row"><dt>Ask several AIs <kbd>⇧⌘A</kbd></dt><dd>Type a question once, pick two to four accounts, and see the answers side by side. It only places your prompt in each box. You press send.</dd></div>
+          <div class="row"><dt>Move a chat <kbd>⇧⌘T</kbd></dt><dd>Take a chat from Claude, ChatGPT, Gemini, Grok, Perplexity, DeepSeek, Kimi or Copilot to another account or another AI. It carries the full transcript, and for Claude the artifacts and project context too, as one Markdown file you can check before you send. Undo works.</dd></div>
           <div class="row"><dt>A Code tab <kbd>⌘J</kbd></dt><dd>A built-in terminal for Claude Code, Codex, Kimi Code and the Gemini Antigravity CLI. Claude, ChatGPT and Kimi accounts each get their own login, so "Work" uses the Work plan; Gemini accounts share one Google login. You can also run any command you type.</dd></div>
-          <div class="row"><dt>Search everything <kbd>⌘K</kbd></dt><dd>One box searches chats in your Claude and ChatGPT accounts, your pinned chats, saved prompts and actions.</dd></div>
           <div class="row"><dt>Saved prompts <kbd>⌘P</kbd></dt><dd>Write {{name}} in a prompt and the app asks you to fill it in when you insert it. Keep an "about me" note you can drop into any new chat.</dd></div>
           <div class="row"><dt>Back up every chat</dt><dd>Save all the chats of a Claude or ChatGPT account as Markdown files in a folder you choose. Run it again later and it saves only what is new.</dd></div>
-          <div class="row"><dt>Usage bars</dt><dd>See how much of this session and this week you have used on each Claude and ChatGPT account (ChatGPT where chatgpt.com provides the numbers), so you can plan your day. They only show; nothing is switched for you.</dd></div>
+          <div class="row"><dt>Replies keep going</dt><dd>Switch to another account while an AI is writing, and the reply keeps going at full speed. You get a notice when it's done.</dd></div>
           <div class="row"><dt>Find in page <kbd>⌘F</kbd></dt><dd>Search inside a long chat, with a match count.</dd></div>
           <div class="row"><dt>Sleeping accounts</dt><dd>An account you have not looked at for 30 minutes is put to sleep to save memory. You stay signed in, and a click wakes it.</dd></div>
-        </dl>
+          <div class="row"><dt>Works with</dt><dd>Claude, ChatGPT, Gemini, Grok, Perplexity, Kimi, DeepSeek, Copilot and the Claude Console.</dd></div>
+        </dl></div>
       </div>
     </section>
 
@@ -125,22 +186,6 @@
     <nav aria-label="Footer"><a href="privacy.html">Privacy</a><a href="install.html">Install guide</a><a href="https://github.com/BigOrangeApple/ferolo-releases/releases">All releases</a></nav>
   </footer>
 </div>
-<script>
-(() => {
-  const app = document.getElementById('demo'), sheet = document.getElementById('sheet');
-  const src = document.getElementById('src'), dst = document.getElementById('dst');
-  function aim() {
-    const a = app.getBoundingClientRect(), s = src.getBoundingClientRect(), d = dst.getBoundingClientRect();
-    sheet.style.left = (s.left - a.left) + 'px'; sheet.style.top = (s.top - a.top) + 'px';
-    sheet.style.width = Math.min(s.width, d.width) + 'px';
-    app.style.setProperty('--dx', (d.left - s.left) + 'px');
-    app.style.setProperty('--dy', (d.top - s.top) + 'px');
-  }
-  function play() { aim(); app.classList.remove('play', 'done'); void app.offsetWidth; app.classList.add('play'); }
-  document.getElementById('replay').addEventListener('click', play);
-  addEventListener('resize', aim);
-  aim();
-})();
-</script>
+<script src="site.js" defer></script>
 </body>
 </html>
