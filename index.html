@@ -4,173 +4,143 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ferolo: carry your AI work across tools and accounts</title>
-<meta name="description" content="A free Mac app that keeps several AI accounts signed in side by side, and moves your work between them. Nothing leaves your Mac.">
-<meta name="color-scheme" content="light dark">
-<style>
-:root {
-  --bg: #fbfaf8;
-  --surface: #ffffff;
-  --text: #1d1c1a;
-  --muted: #5d5a55;
-  --line: #e4e1db;
-  --accent: #b4531f;
-  --accent-text: #ffffff;
-  --accent-soft: #f7e9df;
-  --warn-bg: #fff6d9;
-  --warn-line: #e3c766;
-  --radius: 14px;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #141311;
-    --surface: #1e1c19;
-    --text: #f1efeb;
-    --muted: #aaa59c;
-    --line: #34312c;
-    --accent: #e8834a;
-    --accent-text: #1a1009;
-    --accent-soft: #2c2018;
-    --warn-bg: #2d2713;
-    --warn-line: #6b5a1c;
-  }
-}
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-}
-a { color: var(--accent); text-underline-offset: 3px; }
-a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
-.wrap { max-width: 880px; margin: 0 auto; padding: 0 16px; }
-header.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 0; flex-wrap: wrap; }
-.brand-name { font-weight: 700; letter-spacing: -0.01em; }
-nav a { margin-left: 16px; font-size: 15px; color: var(--muted); text-decoration: none; }
-nav a:first-child { margin-left: 0; }
-nav a:hover { color: var(--text); text-decoration: underline; }
-.hero { padding: 36px 0 24px; }
-h1 { font-size: clamp(30px, 7vw, 48px); line-height: 1.1; letter-spacing: -0.025em; margin: 0 0 16px; }
-.lede { font-size: clamp(18px, 3.4vw, 21px); color: var(--muted); margin: 0 0 24px; max-width: 40em; }
-.cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-.btn { display: inline-block; padding: 12px 22px; border-radius: 10px; background: var(--accent); color: var(--accent-text); font-weight: 600; text-decoration: none; border: 0; font: inherit; font-weight: 600; cursor: pointer; }
-.btn:hover { filter: brightness(1.08); }
-.btn[disabled] { opacity: .5; cursor: not-allowed; filter: none; }
-.sub { color: var(--muted); font-size: 15px; }
-.facts { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 20px 0 0; }
-.facts li { background: var(--accent-soft); border-radius: 999px; padding: 4px 12px; font-size: 14px; }
-.todo { background: var(--warn-bg); border: 1px dashed var(--warn-line); border-radius: 8px; padding: 6px 10px; font-size: 13px; margin: 10px 0 0; }
-.demo { margin: 28px 0; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); overflow: hidden; }
-.demo img { display: block; width: 100%; height: auto; }
-.demo img:not([src]), .demo img[alt=""] { display: none; }
-.demo-ph { aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; color: var(--muted); font-size: 15px; background: repeating-linear-gradient(45deg, transparent 0 14px, var(--accent-soft) 14px 28px); }
-.demo.loaded .demo-ph { display: none; }
-section { padding: 28px 0; }
-h2 { font-size: clamp(24px, 5vw, 30px); letter-spacing: -0.02em; margin: 0 0 8px; line-height: 1.2; }
-section > p.intro { color: var(--muted); margin: 0 0 20px; max-width: 40em; }
-.grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
-@media (min-width: 640px) { .grid { grid-template-columns: 1fr 1fr; } }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
-.card h3 { margin: 0 0 6px; font-size: 17px; }
-.card p { margin: 0; color: var(--muted); font-size: 15.5px; }
-kbd { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--accent-soft); border-radius: 5px; padding: 1px 6px; white-space: nowrap; }
-.note { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; padding: 14px 18px; }
-.note p { margin: 0; }
-ol.steps { padding-left: 22px; margin: 0 0 12px; }
-ol.steps li { margin: 6px 0; }
-form.wait { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
-form.wait input[type=email] { flex: 1 1 220px; min-width: 0; padding: 12px 14px; font: inherit; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--text); }
-form.wait input:disabled { opacity: .6; }
-footer { border-top: 1px solid var(--line); margin-top: 24px; padding: 24px 0 40px; color: var(--muted); font-size: 14px; }
-footer p { margin: 0 0 8px; }
-</style>
+<meta name="description" content="A free Mac app that keeps all your AI accounts signed in side by side, and moves a chat to another account or another AI without retyping it.">
+<link rel="preload" href="instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 <div class="wrap">
   <header class="top">
-    <span class="brand-name">Ferolo</span>
-    <nav aria-label="Page">
-      <a href="#features">Features</a>
-      <a href="#install">Install</a>
+    <a class="brand" href="./" aria-label="Ferolo home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Ferolo</a>
+    <nav aria-label="Main">
+      <a class="hide-s" href="#features">Features</a>
+      <a class="hide-s" href="#install">Install</a>
       <a href="privacy.html">Privacy</a>
+      <a class="btn small" href="https://github.com/BigOrangeApple/ferolo-releases/releases/latest/download/Ferolo-mac-arm64.zip">Download</a>
     </nav>
   </header>
 
   <main>
     <section class="hero" aria-labelledby="h1">
-      <h1 id="h1">Carry your AI work across tools and accounts.</h1>
-      <p class="lede">A Mac app that keeps all your AI accounts signed in side by side, and lets you pick a chat up in another account or another AI without retyping it.</p>
-      <div class="cta">
-                <a class="btn" id="download-btn" href="https://github.com/BigOrangeApple/ferolo-releases/releases/latest/download/Ferolo-mac-arm64.zip">Download for Mac</a>
-        <span class="sub">For Macs with Apple silicon (M1 or later). Free.</span>
+      <div>
+        <h1 id="h1">Carry your AI work across tools and accounts.</h1>
+        <p class="lede">A Mac app that keeps all your AI accounts signed in side by side, and moves a chat to another account or another AI without retyping it.</p>
+        <div class="get">
+          <a class="btn" href="https://github.com/BigOrangeApple/ferolo-releases/releases/latest/download/Ferolo-mac-arm64.zip">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5 10 13l4.5-4.5M4 17h12"/></svg>
+            Download for Mac
+          </a>
+          <span class="fine">Free. For Macs with Apple silicon (M1 or later).</span>
+        </div>
       </div>
-      <ul class="facts">
-        <li>Free, no cap on accounts</li>
-        <li>No account, no cloud of ours</li>
-        <li>A terminal for each account</li>
-      </ul>
+
+      <figure style="margin:0">
+        <div class="app play" id="demo" role="img" aria-label="Ferolo's window: a chat from the Work account is moved, as one file, into a new chat in the Personal account, where it waits for Enter.">
+          <div class="chrome" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="body" aria-hidden="true">
+            <div class="rail">
+              <span class="tile on" style="background:var(--t1)">W</span>
+              <span class="tile target" style="background:var(--t2)">P</span>
+              <span class="tile" style="background:var(--t3)">R</span>
+              <span class="tile" style="background:var(--t5)">S</span>
+            </div>
+            <div class="pane">
+              <div class="who"><b style="background:var(--t1)"></b>Work</div>
+              <div class="msg me"><span class="ln" style="width:90%"></span><span class="ln" style="width:60%"></span></div>
+              <div class="msg" id="src"><span class="ln" style="width:95%"></span><span class="ln" style="width:88%"></span><span class="ln" style="width:70%"></span></div>
+              <div class="msg me"><span class="ln" style="width:75%"></span></div>
+              <div class="msg"><span class="ln" style="width:92%"></span><span class="ln" style="width:55%"></span></div>
+            </div>
+            <div class="pane">
+              <div class="who"><b style="background:var(--t2)"></b>Personal</div>
+              <div class="empty">New chat</div>
+              <div class="box" id="dst">
+                <span class="wait">Message</span>
+                <div class="landed">
+                  <span class="file"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 1.5h5l3 3v10H4z M9 1.5v3h3"/></svg>trip-plan.md</span>
+                  <div>Nothing is sent until you press Enter.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="sheet" id="sheet" aria-hidden="true">
+            <span class="file"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 1.5h5l3 3v10H4z M9 1.5v3h3"/></svg>trip-plan.md</span>
+            <span class="ln" style="width:95%"></span><span class="ln" style="width:80%"></span>
+          </div>
+        </div>
+        <figcaption class="caption"><span>Move a chat with <kbd>⇧⌘T</kbd>. It goes over with its whole history.</span><button class="replay" id="replay" type="button">Play again</button></figcaption>
+      </figure>
     </section>
 
-    <section id="features" aria-labelledby="h-feat">
+    <section class="block" id="features" aria-labelledby="h-feat">
       <h2 id="h-feat">What it does</h2>
-      <p class="intro">Everything below exists in the app today.</p>
-      <div class="grid">
-        <div class="card"><h3>Several accounts, side by side</h3><p>Two Claudes, a work ChatGPT and a personal one, all signed in at once. Each has its own cookies and storage, so signing in to one never signs out another. Claude, ChatGPT, Gemini, Grok, Perplexity, Kimi, DeepSeek, Copilot and the Claude Console.</p></div>
-        <div class="card"><h3>Move a chat <kbd>⇧⌘T</kbd></h3><p>Take a chat from Claude, ChatGPT, Gemini, Grok, Perplexity, DeepSeek, Kimi or Copilot to another account or another AI. It carries the full transcript, and for Claude the artifacts and project context too, as one Markdown file you can check before you send.</p></div>
-        <div class="card"><h3>Ask several AIs at once <kbd>⇧⌘A</kbd></h3><p>Type a question once, pick two to four accounts, and see the answers side by side. It only places your prompt in each box. You press send.</p></div>
-        <div class="card"><h3>A Code tab for each account <kbd>⌘J</kbd></h3><p>A built-in terminal for Claude Code, Codex, Kimi Code and the Gemini Antigravity CLI. Claude, ChatGPT and Kimi accounts each get their own login, so "Work" uses the Work plan; Gemini accounts share one Google login. You can also run any command you type. Other services have no built-in tool, but you can still run any command.</p></div>
-        <div class="card"><h3>Search everything <kbd>⌘K</kbd></h3><p>One box searches chats in your Claude and ChatGPT accounts, your pinned chats, saved prompts and actions.</p></div>
-        <div class="card"><h3>Saved prompts with variables <kbd>⌘P</kbd></h3><p>Write <kbd>{{name}}</kbd> in a prompt and the app asks you to fill it in when you insert it. Keep an "about me" note you can drop into any new chat.</p></div>
-        <div class="card"><h3>Back up every chat</h3><p>Save all the chats of a Claude or ChatGPT account as Markdown files in a folder you choose. Run it again later and it saves only what is new.</p></div>
-        <div class="card"><h3>Usage bars</h3><p>See how much of this session and this week you have used on each Claude and ChatGPT account (ChatGPT where chatgpt.com provides the numbers), so you can plan your day. They only show; nothing is switched for you.</p></div>
-        <div class="card"><h3>Find in page <kbd>⌘F</kbd></h3><p>Search inside a long chat, with a match count.</p></div>
-        <div class="card"><h3>Sleeping accounts</h3><p>An account you have not looked at for 30 minutes is put to sleep to save memory. You stay signed in, and a click wakes it.</p></div>
+      <div>
+        <dl class="features">
+          <div class="row lead">
+            <dt>Move a chat to any account or AI</dt>
+            <dd>Take a chat from Claude, ChatGPT, Gemini, Grok, Perplexity, DeepSeek, Kimi or Copilot to another account or another AI. It carries the full transcript, and for Claude the artifacts and project context too, as one Markdown file you can check before you send. Undo works.</dd>
+          </div>
+          <div class="row"><dt>Every account, signed in</dt><dd>Two Claudes, a work ChatGPT and a personal one, all signed in at once. Each has its own cookies and storage, so signing in to one never signs out another. Claude, ChatGPT, Gemini, Grok, Perplexity, Kimi, DeepSeek, Copilot and the Claude Console.</dd></div>
+          <div class="row"><dt>Ask several AIs <kbd>⇧⌘A</kbd></dt><dd>Type a question once, pick two to four accounts, and see the answers side by side. It only places your prompt in each box. You press send.</dd></div>
+          <div class="row"><dt>A Code tab <kbd>⌘J</kbd></dt><dd>A built-in terminal for Claude Code, Codex, Kimi Code and the Gemini Antigravity CLI. Claude, ChatGPT and Kimi accounts each get their own login, so "Work" uses the Work plan; Gemini accounts share one Google login. You can also run any command you type.</dd></div>
+          <div class="row"><dt>Search everything <kbd>⌘K</kbd></dt><dd>One box searches chats in your Claude and ChatGPT accounts, your pinned chats, saved prompts and actions.</dd></div>
+          <div class="row"><dt>Saved prompts <kbd>⌘P</kbd></dt><dd>Write {{name}} in a prompt and the app asks you to fill it in when you insert it. Keep an "about me" note you can drop into any new chat.</dd></div>
+          <div class="row"><dt>Back up every chat</dt><dd>Save all the chats of a Claude or ChatGPT account as Markdown files in a folder you choose. Run it again later and it saves only what is new.</dd></div>
+          <div class="row"><dt>Usage bars</dt><dd>See how much of this session and this week you have used on each Claude and ChatGPT account (ChatGPT where chatgpt.com provides the numbers), so you can plan your day. They only show; nothing is switched for you.</dd></div>
+          <div class="row"><dt>Find in page <kbd>⌘F</kbd></dt><dd>Search inside a long chat, with a match count.</dd></div>
+          <div class="row"><dt>Sleeping accounts</dt><dd>An account you have not looked at for 30 minutes is put to sleep to save memory. You stay signed in, and a click wakes it.</dd></div>
+        </dl>
       </div>
     </section>
 
-    <section aria-labelledby="h-priv">
+    <section class="block" aria-labelledby="h-priv">
       <h2 id="h-priv">Yours, on your Mac</h2>
-      <div class="note">
-        <p>No account to create, no cloud, no tracking on this page. Your sign-ins and settings stay on your Mac, in each account's own storage, with an optional Touch ID lock. The app talks to the AI sites you use and to GitHub to check for updates; nothing is sent to us. <a href="privacy.html">Read the privacy page</a>.</p>
+      <div>
+        <p class="statement">No account to create, no cloud of ours, no tracking. Your sign-ins and settings stay on your Mac, each account in its own storage, with an optional Touch ID lock.</p>
+        <p class="intro">The app talks to the AI sites you use and to GitHub to check for updates. Nothing is sent to us. <a href="privacy.html">Read the privacy page</a>.</p>
       </div>
     </section>
 
-    <section aria-labelledby="h-arc">
+    <section class="block" aria-labelledby="h-arc">
       <h2 id="h-arc">Leaving Arc?</h2>
-      <div class="note">
-        <p>Arc stops working on 22 December 2026. If you used Spaces to keep separate logins for your AI sites, this app does that job for AI accounts: one tile per account, each fully separate, with no limit on how many.</p>
+      <p class="intro" style="margin:0">Arc stops working on 22 December 2026. If you used Spaces to keep separate logins for your AI sites, Ferolo does that job for AI accounts: one tile per account, each fully separate, with no limit on how many.</p>
+    </section>
+
+    <section class="block" id="install" aria-labelledby="h-install">
+      <h2 id="h-install">Install</h2>
+      <div>
+        <p class="intro">Ferolo isn't registered with Apple (that costs a yearly fee), so macOS asks you to approve it once. It takes about a minute.</p>
+        <ol class="steps">
+          <li><span><a href="https://github.com/BigOrangeApple/ferolo-releases/releases/latest/download/Ferolo-mac-arm64.zip">Download the zip</a>, double-click it, and drag Ferolo into Applications.</span></li>
+          <li><span>Open it. macOS says it can't check the app. Click <strong>Done</strong>.</span></li>
+          <li><span>Open <strong>System Settings</strong>, then <strong>Privacy &amp; Security</strong>, scroll to Security and click <strong>Open Anyway</strong>. Confirm with Touch ID or your password.</span></li>
+        </ol>
+        <p class="fine">Steps for older macOS and the "is damaged" message are in the <a href="install.html">install guide</a>. To hear about new versions, <a href="https://github.com/BigOrangeApple/ferolo-releases">watch the releases on GitHub</a>. Questions or problems: <a href="https://github.com/BigOrangeApple/ferolo-releases/issues">open an issue</a>.</p>
       </div>
-    </section>
-
-    <section id="install" aria-labelledby="h-inst">
-      <h2 id="h-inst">Install</h2>
-      <p class="intro">The app is not registered with Apple (that costs a yearly fee), so macOS asks you to approve it once. It takes about a minute.</p>
-      <ol class="steps">
-        <li>Download the zip, double-click it, and drag <span class="app-name">Ferolo</span> into Applications.</li>
-        <li>Open it. macOS says it cannot check the app. Click <strong>Done</strong>.</li>
-        <li>Open <strong>System Settings, Privacy &amp; Security</strong>, scroll to Security and click <strong>Open Anyway</strong>. Confirm with Touch ID or your password.</li>
-      </ol>
-      <p class="sub">Full steps with the Sonoma and "is damaged" fixes: <a href="install.html">install guide</a>.</p>
-    </section>
-
-    <section id="download" aria-labelledby="h-wait">
-      <h2 id="h-wait">Get new versions</h2>
-      <p class="intro">To hear about new versions, open the
-      <a href="https://github.com/BigOrangeApple/ferolo-releases">releases page on GitHub</a>, click <strong>Watch</strong>, then <strong>Custom</strong>, then <strong>Releases</strong>.
-      Questions or problems: <a href="https://github.com/BigOrangeApple/ferolo-releases/issues">open an issue</a>.</p>
-    </section>
-
-    <section aria-labelledby="h-legal">
-      <h2 id="h-legal" style="font-size:20px">Not affiliated</h2>
-      <p class="sub"><span class="app-name">Ferolo</span> is an independent app. It is not made, endorsed or sponsored by Anthropic, OpenAI, Google, xAI, Perplexity, Moonshot AI, DeepSeek or Microsoft. Claude, ChatGPT, Gemini, Grok, Perplexity, Kimi, DeepSeek and Copilot are names of their owners, used here only to say which sites the app opens. You sign in on each company's own page.</p>
     </section>
   </main>
 
   <footer>
-    <p><a href="privacy.html">Privacy</a> &middot; <a href="#install">Install</a> &middot; <a href="https://github.com/BigOrangeApple/ferolo-releases/releases">Releases</a></p>
-    <p>No cookies, no scripts that track you, no outside requests on this page.</p>
+    <p>Ferolo is an independent app. It is not made, endorsed or sponsored by Anthropic, OpenAI, Google, xAI, Perplexity, Moonshot AI, DeepSeek or Microsoft. Their product names are used only to say which sites the app opens; you sign in on each company's own page.</p>
+    <nav aria-label="Footer"><a href="privacy.html">Privacy</a><a href="install.html">Install guide</a><a href="https://github.com/BigOrangeApple/ferolo-releases/releases">All releases</a></nav>
   </footer>
 </div>
+<script>
+(() => {
+  const app = document.getElementById('demo'), sheet = document.getElementById('sheet');
+  const src = document.getElementById('src'), dst = document.getElementById('dst');
+  function aim() {
+    const a = app.getBoundingClientRect(), s = src.getBoundingClientRect(), d = dst.getBoundingClientRect();
+    sheet.style.left = (s.left - a.left) + 'px'; sheet.style.top = (s.top - a.top) + 'px';
+    sheet.style.width = Math.min(s.width, d.width) + 'px';
+    app.style.setProperty('--dx', (d.left - s.left) + 'px');
+    app.style.setProperty('--dy', (d.top - s.top) + 'px');
+  }
+  function play() { aim(); app.classList.remove('play', 'done'); void app.offsetWidth; app.classList.add('play'); }
+  document.getElementById('replay').addEventListener('click', play);
+  addEventListener('resize', aim);
+  aim();
+})();
+</script>
 </body>
 </html>

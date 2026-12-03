@@ -1,87 +1,25 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Install · Ferolo</title><style>
-:root {
-  --bg: #fbfaf8;
-  --surface: #ffffff;
-  --text: #1d1c1a;
-  --muted: #5d5a55;
-  --line: #e4e1db;
-  --accent: #b4531f;
-  --accent-text: #ffffff;
-  --accent-soft: #f7e9df;
-  --warn-bg: #fff6d9;
-  --warn-line: #e3c766;
-  --radius: 14px;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #141311;
-    --surface: #1e1c19;
-    --text: #f1efeb;
-    --muted: #aaa59c;
-    --line: #34312c;
-    --accent: #e8834a;
-    --accent-text: #1a1009;
-    --accent-soft: #2c2018;
-    --warn-bg: #2d2713;
-    --warn-line: #6b5a1c;
-  }
-}
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-}
-a { color: var(--accent); text-underline-offset: 3px; }
-a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
-.wrap { max-width: 880px; margin: 0 auto; padding: 0 16px; }
-header.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 0; flex-wrap: wrap; }
-.brand-name { font-weight: 700; letter-spacing: -0.01em; }
-nav a { margin-left: 16px; font-size: 15px; color: var(--muted); text-decoration: none; }
-nav a:first-child { margin-left: 0; }
-nav a:hover { color: var(--text); text-decoration: underline; }
-.hero { padding: 36px 0 24px; }
-h1 { font-size: clamp(30px, 7vw, 48px); line-height: 1.1; letter-spacing: -0.025em; margin: 0 0 16px; }
-.lede { font-size: clamp(18px, 3.4vw, 21px); color: var(--muted); margin: 0 0 24px; max-width: 40em; }
-.cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-.btn { display: inline-block; padding: 12px 22px; border-radius: 10px; background: var(--accent); color: var(--accent-text); font-weight: 600; text-decoration: none; border: 0; font: inherit; font-weight: 600; cursor: pointer; }
-.btn:hover { filter: brightness(1.08); }
-.btn[disabled] { opacity: .5; cursor: not-allowed; filter: none; }
-.sub { color: var(--muted); font-size: 15px; }
-.facts { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 20px 0 0; }
-.facts li { background: var(--accent-soft); border-radius: 999px; padding: 4px 12px; font-size: 14px; }
-.todo { background: var(--warn-bg); border: 1px dashed var(--warn-line); border-radius: 8px; padding: 6px 10px; font-size: 13px; margin: 10px 0 0; }
-.demo { margin: 28px 0; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); overflow: hidden; }
-.demo img { display: block; width: 100%; height: auto; }
-.demo img:not([src]), .demo img[alt=""] { display: none; }
-.demo-ph { aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; color: var(--muted); font-size: 15px; background: repeating-linear-gradient(45deg, transparent 0 14px, var(--accent-soft) 14px 28px); }
-.demo.loaded .demo-ph { display: none; }
-section { padding: 28px 0; }
-h2 { font-size: clamp(24px, 5vw, 30px); letter-spacing: -0.02em; margin: 0 0 8px; line-height: 1.2; }
-section > p.intro { color: var(--muted); margin: 0 0 20px; max-width: 40em; }
-.grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
-@media (min-width: 640px) { .grid { grid-template-columns: 1fr 1fr; } }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
-.card h3 { margin: 0 0 6px; font-size: 17px; }
-.card p { margin: 0; color: var(--muted); font-size: 15.5px; }
-kbd { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--accent-soft); border-radius: 5px; padding: 1px 6px; white-space: nowrap; }
-.note { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; padding: 14px 18px; }
-.note p { margin: 0; }
-ol.steps { padding-left: 22px; margin: 0 0 12px; }
-ol.steps li { margin: 6px 0; }
-form.wait { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
-form.wait input[type=email] { flex: 1 1 220px; min-width: 0; padding: 12px 14px; font: inherit; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--text); }
-form.wait input:disabled { opacity: .6; }
-footer { border-top: 1px solid var(--line); margin-top: 24px; padding: 24px 0 40px; color: var(--muted); font-size: 14px; }
-footer p { margin: 0 0 8px; }
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install guide: Ferolo</title>
+<link rel="preload" href="instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./" aria-label="Ferolo home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Ferolo</a>
+    <nav aria-label="Main">
+      <a class="hide-s" href="./#features">Features</a>
+      <a class="hide-s" href="./#install">Install</a>
+      <a href="privacy.html">Privacy</a>
+      <a class="btn small" href="https://github.com/BigOrangeApple/ferolo-releases/releases/latest/download/Ferolo-mac-arm64.zip">Download</a>
+    </nav>
+  </header>
 
-main { max-width: 760px; } main li { margin: 6px 0; } code { font-size: 0.92em; }</style></head>
-<body><div class="wrap"><main>
-<p><a href="./">← Ferolo</a></p>
+  <main class="doc">
 <h1>Installing Ferolo</h1>
 <p>Ferolo isn't registered with Apple (that costs a yearly fee), so macOS blocks the first open. You only have to get past this once.</p>
 <h2>1. Get the app in place</h2>
@@ -109,4 +47,11 @@ main { max-width: 760px; } main li { margin: 6px 0; } code { font-size: 0.92em; 
 <p>Then open the app again. (If you put it somewhere other than Applications, use that path instead. The command uses the file name, <code>Claude Accounts.app</code>, which hasn't changed.)</p>
 <h2>After the first time</h2>
 <p>Most updates install themselves without the warning. If you ever install a fresh zip, repeat step 2. For a friend's copy to receive updates, it needs the read-only update token described in the <a href="../README.md">README</a> (Sharing it, then Settings, then Updates). In the app, <strong>Help, then Installing on Another Mac…</strong> shows these steps and can copy the Terminal command for you.</p>
-</main></div></body></html>
+</main>
+  <footer>
+    <p>Ferolo is an independent app. It is not made, endorsed or sponsored by Anthropic, OpenAI, Google, xAI, Perplexity, Moonshot AI, DeepSeek or Microsoft. Their product names are used only to say which sites the app opens; you sign in on each company's own page.</p>
+    <nav aria-label="Footer"><a href="privacy.html">Privacy</a><a href="install.html">Install guide</a><a href="https://github.com/BigOrangeApple/ferolo-releases/releases">All releases</a></nav>
+  </footer>
+</div>
+</body>
+</html>
