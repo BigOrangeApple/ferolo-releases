@@ -32,11 +32,8 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* header */
 .top { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; gap: 16px; }
-.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 650; font-size: 19px; }
-.mark { display: grid; grid-template-columns: repeat(2, 9px); gap: 3px; }
-.mark i { width: 9px; height: 9px; border-radius: 2px; display: block; }
-.mark i:nth-child(1) { background: var(--t1); } .mark i:nth-child(2) { background: var(--t2); }
-.mark i:nth-child(3) { background: var(--t3); } .mark i:nth-child(4) { background: var(--t4); }
+.brand { display: flex; align-items: center; color: var(--ink); text-decoration: none; }
+.brand .logo { height: 26px; width: auto; display: block; }
 .top nav { display: flex; gap: 22px; align-items: center; font-size: 15px; }
 .top nav a { color: var(--ink); text-decoration: none; }
 .top nav a:hover { color: var(--signal); }
