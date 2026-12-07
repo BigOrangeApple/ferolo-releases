@@ -1,0 +1,8 @@
+{
+  "version": "2.7.0",
+  "minElectron": "44.0.0",
+  "sha256": "84396e1e4dd197c37dfcd2d1790763aa2745c9476a26af7ec085d7664569ada7",
+  "sig": "xyrCePzKsb7e/f1lbUn56iSWxqANEZJ+tgz19kM6UHAsbGnDzYgzx3x4vg7HyJpPVhH6k1tBy/bdoHOF7zJWDw==",
+  "builtAt": "2026-12-07T19:18:16.352Z",
+  "notes": "Ferolo 2.7.0: the app is Ferolo inside and out (sign-ins carried over), updates without a token, a Code tab option for Claude Code's bypass permissions mode, and many fixes."
+}
