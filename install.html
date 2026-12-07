@@ -27,7 +27,7 @@
 <h2>1. Get the app in place</h2>
 <ol>
 <li>Download the zip (<code>Ferolo-mac-arm64.zip</code>, for Macs with Apple silicon).</li>
-<li>Double-click the zip to unzip it. You get <strong>Ferolo</strong>. (Its file is called <code>Claude Accounts.app</code> for now, and a few macOS screens may show that name. It is the same app.)</li>
+<li>Double-click the zip to unzip it. You get <strong>Ferolo</strong>.</li>
 <li>Drag it into your <strong>Applications</strong> folder.</li>
 </ol>
 <h2>2. Open it the first time</h2>
@@ -45,10 +45,10 @@
 <p>Right-click (or Control-click) <strong>Ferolo</strong>, choose <strong>Open</strong>, then click <strong>Open</strong> in the dialog.</p>
 <h2>If it says the app "is damaged and can't be opened"</h2>
 <p>The app isn't actually damaged. This is how macOS sometimes reacts to downloaded apps that aren't from the App Store. The command below removes the "downloaded" flag so macOS lets it open. Open <strong>Terminal</strong> (press Command-Space, type Terminal, press Return), paste this line and press Return:</p>
-<p><code>xattr -cr "/Applications/Claude Accounts.app"</code></p>
-<p>Then open the app again. (If you put it somewhere other than Applications, use that path instead. The command uses the file name, <code>Claude Accounts.app</code>, which hasn't changed.)</p>
+<p><code>xattr -cr "/Applications/Ferolo.app"</code></p>
+<p>Then open the app again. (If you put it somewhere other than Applications, use that path instead.)</p>
 <h2>After the first time</h2>
-<p>Most updates install themselves without the warning. If you ever install a fresh zip, repeat step 2. For a friend's copy to receive updates, it needs the read-only update token described in the <a href="../README.md">README</a> (Sharing it, then Settings, then Updates). In the app, <strong>Help, then Installing on Another Mac…</strong> shows these steps and can copy the Terminal command for you.</p>
+<p>Most updates install themselves without the warning. If you ever install a fresh zip, repeat step 2. From version 2.7.0 on, updates come straight from this site's GitHub repository, with no token needed. In the app, <strong>Help, then Installing on Another Mac…</strong> shows these steps and can copy the Terminal command for you.</p>
 </main>
   <footer>
     <p>Ferolo is an independent app. It is not made, endorsed or sponsored by Anthropic, OpenAI, Google, xAI, Perplexity, Moonshot AI, DeepSeek or Microsoft. Their product names are used only to say which sites the app opens; you sign in on each company's own page.</p>
