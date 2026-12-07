@@ -39,7 +39,7 @@
 <li><strong>Diagnostics results.</strong> The Diagnostics check shows its results only on screen; nothing is sent to us. You can copy them if you want to share them. (The check itself makes requests, see below.)</li>
 <li><strong>Optional update token.</strong> If you enter a GitHub token for updates, it is stored encrypted with the macOS Keychain (Electron safeStorage).</li>
 <li><strong>Touch ID lock.</strong> If you turn it on, the app asks macOS to check your fingerprint. The app never receives your fingerprint.</li>
-<li><strong>Code tabs.</strong> Each account's command-line tool (Claude Code, Codex and so on) keeps its login and settings in <code>~/.claude-accounts/</code> in your home folder. Those tools talk to their own companies under those companies' terms.</li>
+<li><strong>Code tabs.</strong> Each account's command-line tool (Claude Code, Codex and so on) keeps its login and settings in <code>~/.ferolo/</code> in your home folder. Those tools talk to their own companies under those companies' terms.</li>
 <li><strong>Setup export.</strong> "Export Setup" writes each account's name, service, notes and colour, plus prompts, pins and settings, to a file you choose. It does not include logins or the usage-counts setting.</li>
 </ul>
 <h2>What is ever sent, and to whom</h2>
@@ -54,14 +54,15 @@
 <p>This website is hosted on GitHub Pages. It sets no cookies and has no tracking scripts; like any web host, GitHub can see your IP address when you visit. There is no sign-up or email list.</p>
 <h2>Where your data is</h2>
 <ul>
-<li>App data: <code>~/Library/Application Support/Claude Accounts/</code> (this holds sign-in storage, <code>accounts.json</code>, <code>Transfers</code>, <code>Library</code> (your chat library: chats you saved or imported, and their tags in <code>.library.json</code>; it never leaves this Mac), <code>errors.log</code>, <code>usage-history.json</code>, and <code>usage.json</code> once counting has been turned on).</li>
-<li>Code tab settings: <code>~/.claude-accounts/</code>.</li>
+<li>App data: <code>~/Library/Application Support/Ferolo/</code> (this holds sign-in storage, <code>accounts.json</code>, <code>Transfers</code>, <code>Library</code> (your chat library: chats you saved or imported, and their tags in <code>.library.json</code>; it never leaves this Mac), <code>errors.log</code>, <code>usage-history.json</code>, and <code>usage.json</code> once counting has been turned on).</li>
+<li>Code tab settings: <code>~/.ferolo/</code>.</li>
+<li>If you used the app before 2.7.0 (as "Claude Accounts"), its first launch as Ferolo copied your data from <code>~/Library/Application Support/Claude Accounts/</code> and <code>~/.claude-accounts/</code> and left those folders as they were, so you can go back to the old version. It also put a copy of the old sign-in encryption key in your Keychain as "Ferolo Safe Storage". Nothing is sent anywhere.</li>
 <li>Backups and setup exports: wherever you chose to save them.</li>
 </ul>
 <h2>Deleting your data</h2>
 <ul>
-<li><strong>One account:</strong> right-click its tile and choose sign out or remove. Remove clears that account's stored sign-in and browser data from the app. It does not delete the Code tab folder for that account in <code>~/.claude-accounts/</code>: the remove question names that folder and can show it in Finder, so you can delete it by hand if you want.</li>
-<li><strong>Everything:</strong> quit the app, move the <code>Claude Accounts</code> folder in <code>~/Library/Application Support/</code> to the Trash (the data folder keeps the app's old name), and delete <code>~/.claude-accounts/</code>. Also delete any backup or export files you saved. If you saved an update token, you can revoke it on GitHub.</li>
+<li><strong>One account:</strong> right-click its tile and choose sign out or remove. Remove clears that account's stored sign-in and browser data from the app. It does not delete the Code tab folder for that account in <code>~/.ferolo/</code>: the remove question names that folder and can show it in Finder, so you can delete it by hand if you want.</li>
+<li><strong>Everything:</strong> quit the app, move the <code>Ferolo</code> folder in <code>~/Library/Application Support/</code> to the Trash, and delete <code>~/.ferolo/</code>. If you used the app before 2.7.0, also delete the old copies: the <code>Claude Accounts</code> folder there and <code>~/.claude-accounts/</code>. In Keychain Access you can delete "Ferolo Safe Storage" (and "Claude Accounts Safe Storage" from before 2.7.0). Also delete any backup or export files you saved. If you saved an update token, you can revoke it on GitHub.</li>
 <li><strong>Your data on the AI sites</strong> is held by those companies. Use their tools to delete it.</li>
 <li><strong>Usage counts:</strong> because the counts are anonymous and tied only to a random id, we cannot look up or delete them for you by name. If counting is ever switched on, resetting the id in Settings breaks the link to old counts.</li>
 </ul>
