@@ -1,8 +1,8 @@
 {
-  "version": "2.7.2",
+  "version": "2.7.3",
   "minElectron": "44.0.0",
-  "sha256": "2823eb37e8cc0df7c512abf778c16ed7481bb5d04f4f6b37c6a10eb4137b84ec",
-  "sig": "0zTf/RT3v6jEDd+SEBIg8QNmM+jzMCs/r8nM9ZtAT6kB9HdvBGCxb3Pa5Do7dVyDyF7LByuT8YM6CLz2DYm0Bg==",
-  "builtAt": "2026-12-08T18:44:06.712Z",
-  "notes": "Code tab: no limit on terminal tabs; like Terminal's, they shrink to fit so all of them stay in view."
+  "sha256": "be96538800cb32d044508bd74cb6275c3328b298168b8264c11128f4ccc75fb3",
+  "sig": "+dnRxCf/R5A1NRIi4lsJw84VQXiLf3Vi01T75MLb+KxvuAOat9a8V0ASYXV4/Ety4RoOAt4sJogB/OaHpYUDBA==",
+  "builtAt": "2026-12-08T19:46:08.997Z",
+  "notes": "No more GitHub token setting (updates need none); an old saved token is deleted."
 }
