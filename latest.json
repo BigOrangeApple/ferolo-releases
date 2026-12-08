@@ -1,8 +1,8 @@
 {
-  "version": "2.8.0",
+  "version": "2.8.1",
   "minElectron": "44.0.0",
-  "sha256": "9f1c4522fe03eea812eeeedbaf878de0b097db2c0e53dbf22494eec2afad8bac",
-  "sig": "VuMLN9NnfRgfRNbZY5+BOICu4cGwpQWYLVMsmZo3VJQmicKgT7XgRtPYkS15VUU5vOzNi6TDf6PG/ArGybWFCg==",
-  "builtAt": "2026-12-08T21:31:10.668Z",
-  "notes": "Claude Code in Code tabs gets a hidden browser of its own: it can open and use websites without taking over your screen. Watch it with Claude's browser in the Code tab."
+  "sha256": "de1664a2ffbed713b9005dc8104fe4a5d491d164843f23cd1f438b0416411ff6",
+  "sig": "KWNtkUxRd512jWczlu/cp79kIc8F8c8ZTI086gN8fyZtq+isVW6fAX1iN6uS7tn9qVUK7/6ptIwTQBkbcz80Aw==",
+  "builtAt": "2026-12-08T23:52:17.491Z",
+  "notes": "Help menu: Terms of Use and Privacy Policy. The welcome screen links them too."
 }
