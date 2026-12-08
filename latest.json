@@ -1,8 +1,8 @@
 {
-  "version": "2.7.3",
+  "version": "2.8.0",
   "minElectron": "44.0.0",
-  "sha256": "be96538800cb32d044508bd74cb6275c3328b298168b8264c11128f4ccc75fb3",
-  "sig": "+dnRxCf/R5A1NRIi4lsJw84VQXiLf3Vi01T75MLb+KxvuAOat9a8V0ASYXV4/Ety4RoOAt4sJogB/OaHpYUDBA==",
-  "builtAt": "2026-12-08T19:46:08.997Z",
-  "notes": "No more GitHub token setting (updates need none); an old saved token is deleted."
+  "sha256": "9f1c4522fe03eea812eeeedbaf878de0b097db2c0e53dbf22494eec2afad8bac",
+  "sig": "VuMLN9NnfRgfRNbZY5+BOICu4cGwpQWYLVMsmZo3VJQmicKgT7XgRtPYkS15VUU5vOzNi6TDf6PG/ArGybWFCg==",
+  "builtAt": "2026-12-08T21:31:10.668Z",
+  "notes": "Claude Code in Code tabs gets a hidden browser of its own: it can open and use websites without taking over your screen. Watch it with Claude's browser in the Code tab."
 }
