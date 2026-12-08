@@ -1,8 +1,8 @@
 {
-  "version": "2.7.0",
+  "version": "2.7.1",
   "minElectron": "44.0.0",
-  "sha256": "84396e1e4dd197c37dfcd2d1790763aa2745c9476a26af7ec085d7664569ada7",
-  "sig": "xyrCePzKsb7e/f1lbUn56iSWxqANEZJ+tgz19kM6UHAsbGnDzYgzx3x4vg7HyJpPVhH6k1tBy/bdoHOF7zJWDw==",
-  "builtAt": "2026-12-07T19:18:16.352Z",
-  "notes": "Ferolo 2.7.0: the app is Ferolo inside and out (sign-ins carried over), updates without a token, a Code tab option for Claude Code's bypass permissions mode, and many fixes."
+  "sha256": "8a9560ebe8f187cc51267ecf96f319f392212a4e34bac591473c82c2ff8b57b9",
+  "sig": "SINYuqhPxzSrt2N9BMnlnWflGnSvT60zORKz80dmp41UuY+1PnoDJE98KsHkUJzolbEnBDWdRQSnU5cvqYPhDg==",
+  "builtAt": "2026-12-08T18:22:13.769Z",
+  "notes": "Code tab: open several terminals for the same account, as tabs (+ New tab or ⌘T; ⌘⇧] and ⌘⇧[ to switch, ⌘W to close)."
 }
