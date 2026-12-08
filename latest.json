@@ -1,8 +1,8 @@
 {
-  "version": "2.7.1",
+  "version": "2.7.2",
   "minElectron": "44.0.0",
-  "sha256": "8a9560ebe8f187cc51267ecf96f319f392212a4e34bac591473c82c2ff8b57b9",
-  "sig": "SINYuqhPxzSrt2N9BMnlnWflGnSvT60zORKz80dmp41UuY+1PnoDJE98KsHkUJzolbEnBDWdRQSnU5cvqYPhDg==",
-  "builtAt": "2026-12-08T18:22:13.769Z",
-  "notes": "Code tab: open several terminals for the same account, as tabs (+ New tab or ⌘T; ⌘⇧] and ⌘⇧[ to switch, ⌘W to close)."
+  "sha256": "2823eb37e8cc0df7c512abf778c16ed7481bb5d04f4f6b37c6a10eb4137b84ec",
+  "sig": "0zTf/RT3v6jEDd+SEBIg8QNmM+jzMCs/r8nM9ZtAT6kB9HdvBGCxb3Pa5Do7dVyDyF7LByuT8YM6CLz2DYm0Bg==",
+  "builtAt": "2026-12-08T18:44:06.712Z",
+  "notes": "Code tab: no limit on terminal tabs; like Terminal's, they shrink to fit so all of them stay in view."
 }
