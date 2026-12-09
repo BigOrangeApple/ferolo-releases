@@ -1,8 +1,8 @@
 {
-  "version": "2.8.1",
+  "version": "2.9.0",
   "minElectron": "44.0.0",
-  "sha256": "de1664a2ffbed713b9005dc8104fe4a5d491d164843f23cd1f438b0416411ff6",
-  "sig": "KWNtkUxRd512jWczlu/cp79kIc8F8c8ZTI086gN8fyZtq+isVW6fAX1iN6uS7tn9qVUK7/6ptIwTQBkbcz80Aw==",
-  "builtAt": "2026-12-08T23:52:17.491Z",
-  "notes": "Help menu: Terms of Use and Privacy Policy. The welcome screen links them too."
+  "sha256": "d1906c40bbd3fc10f09e1dfe4e26222dff7b366b3793eb880a10e5788d3db4f7",
+  "sig": "V0ipRuZjf7IQWIKODK13g+9bD5OnD10QmG8CZHAasDjgboOGM0lr3DuUanwnBq2duVg3El+vWZyHPbHuJcybCQ==",
+  "builtAt": "2026-12-09T19:28:55.861Z",
+  "notes": "Five more AIs (Gemini Notebook, Meta AI, Le Chat, Qwen, any website) and an optional virtual Mac that Claude Code can build and test in."
 }
