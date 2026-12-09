@@ -294,3 +294,4 @@ footer p { margin: 0; max-width: 70ch; }
 .doc h3 { font-size: 19px; margin: 28px 0 8px; }
 .doc li { margin: 6px 0; }
 .doc code { font-size: .9em; background: var(--surface); border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; }
+.doc pre.licence { white-space: pre-wrap; font: .8em/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; overflow-wrap: anywhere; }
